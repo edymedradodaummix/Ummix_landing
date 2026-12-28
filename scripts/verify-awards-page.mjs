@@ -54,7 +54,7 @@ const requiredInBundle = [
   ['contestants API path', '/awards/2027/public/contestants'],
   ['empty state text', 'Concorrentes em breve'],
   ['results file path', 'awards-resultados-2027'],
-  ['text shown before the results', 'Resultado em 1º de janeiro'],
+  ['text shown before the results', 'Resultado em breve'],
   ['contact form type', 'awards_contact'],
 ]
 for (const [label, needle] of requiredInBundle) {

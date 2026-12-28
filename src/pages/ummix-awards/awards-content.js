@@ -2,7 +2,7 @@
 // with "site do prêmio" as "página do prêmio" and the voting on the Ummix Ads platform.
 // Contestants come from the API (contestants.js) and results from a file uploaded on January 1st (results.js).
 // `**text**` is shown in bold (RichText.jsx).
-import { ALL_CATEGORIES, CATEGORIES, DECISIONS, SHOW_MUSIC } from './categories.js'
+import { CATEGORIES, DECISIONS, SHOW_MUSIC } from './categories.js'
 
 const TOTAL = CATEGORIES.length
 const TOTAL_BY_DATA = CATEGORIES.filter(({ decision }) => decision === 'data').length
@@ -63,9 +63,9 @@ export const FACTS = [
 export const HOME = {
   competitors: {
     title: 'Quem concorre',
-    text: `Concorrem as empresas, as peças, os veículos e os profissionais que estão nos contratos de 2026${SHOW_MUSIC ? ' e as músicas tocadas nas rádios das praças' : ''}. Nas categorias por dados, o resultado sai em 1º de janeiro, com 1º, 2º e 3º lugar; nas por votação, aparecem todos os concorrentes.`,
+    text: `Concorrem as empresas, as peças, os veículos e os profissionais que estão nos contratos de 2026${SHOW_MUSIC ? ' e as músicas tocadas nas rádios das praças' : ''}. Nas categorias por dados, o resultado já está nesta página, com 1º, 2º e 3º lugar; nas por votação, aparecem todos os concorrentes.`,
     cards: [
-      { count: String(TOTAL_BY_DATA), unit: 'categorias', title: 'Por dados', text: 'Apuradas com os indicadores da plataforma e da auditoria de veiculação. O resultado entra na página em 1º de janeiro, com 1º, 2º e 3º lugar em cada cidade e no estado.', link: 'Ver os resultados →', highlight: true },
+      { count: String(TOTAL_BY_DATA), unit: 'categorias', title: 'Por dados', text: 'Apuradas com os indicadores da plataforma e da auditoria de veiculação. O resultado já está nesta página, com 1º, 2º e 3º lugar em cada cidade e no estado.', link: 'Ver os resultados →', highlight: true },
       { count: '7', unit: 'categorias', title: 'Por votação', text: 'Todos os spots, VTs e profissionais dos contratos de 2026 concorrem. Os usuários da Ummix Ads e o júri convidado votam de 1º de janeiro a 28 de fevereiro.', link: 'Ver as categorias →' },
       { count: '2', unit: 'categorias', title: 'Por dados e voto dos clientes', text: 'Partner com Melhor Estratégia de Mídia e Melhor Atendimento Ummix Ads: metade da nota vem dos dados da plataforma e metade do voto de quem anunciou com cada concorrente em 2026.', link: 'Ver as categorias →' },
       { count: '1', unit: 'categoria', title: 'Por inscrição de case', text: 'Campanha do Ano: o anunciante inscreve um case ligado a um contrato da plataforma. Os cases que cumprirem os requisitos mínimos vão para a votação. O 1º, o 2º e o 3º lugar são anunciados em 3 de março e premiados no evento de 10 de março.', submitsCase: true },
@@ -188,8 +188,8 @@ export const CATEGORY = {
 export const RESULTS = {
   title: (level) => ({ Goiás: 'Resultado no nível estadual', Nacional: 'Resultado no nível nacional' })[level] ?? `Resultado em ${level}`,
   loading: 'Carregando o resultado…',
-  missingTitle: 'Resultado em 1º de janeiro',
-  missingText: 'O 1º, o 2º e o 3º lugar de cada cidade e do estado entram nesta página em 1º de janeiro de 2027.',
+  missingTitle: 'Resultado em breve',
+  missingText: 'O 1º, o 2º e o 3º lugar de cada cidade e do estado entram nesta página em breve.',
   pending: 'Em apuração.',
   error: 'Não foi possível carregar o resultado agora. Tente novamente em instantes.',
   trophy: 'Troféu Ummix Awards',
@@ -199,19 +199,20 @@ export const RESULTS = {
   partner: 'Partner',
 }
 
-// Regulation of Edy's site, with items 2.2 and 4.6 as asked on 23/12 (#5825). Final text pending (Q-01).
+// Regulation of Edy's site of 24/12/2026: 21 categories, no music. Kept from before: the wording of the note at the top
+// ("página do prêmio", voting on the platform) and the first paragraph of item 6 in one block.
 export const REGULATION = {
   title: 'Regulamento',
-  version: 'Versão de 23 de dezembro de 2026',
+  version: 'Versão de 24 de dezembro de 2026',
   sections: [
     {
       id: 'reg-1',
       title: '1. O prêmio',
       blocks: [
-        { text: 'O Ummix Awards 2027 reconhece os anunciantes, as campanhas, os veículos, os profissionais e os artistas que se destacaram no rádio e na TV em 2026, a partir dos dados da plataforma Ummix Ads. Os vencedores, municipais e estaduais, são premiados numa noite de premiação, em 10 de março de 2027, data em que a Ummix Ads completa 2 anos.' },
+        { text: 'O Ummix Awards 2027 reconhece os anunciantes, as campanhas, os veículos e os profissionais que se destacaram no rádio e na TV em 2026, a partir dos dados da plataforma Ummix Ads. Os vencedores, municipais e estaduais, são premiados numa noite de premiação, em 10 de março de 2027, data em que a Ummix Ads completa 2 anos.' },
         { text: '1.1. Organização: Ummix Ads, por meio da Comissão Organizadora formada pela sua equipe.' },
         { text: '1.2. Ano-base: campanhas veiculadas por meio da plataforma Ummix Ads de 1º de janeiro a 31 de dezembro de 2026.' },
-        { text: '1.3. Participação: automática. Todos que anunciaram pela plataforma no ano-base concorrem, sem taxa, sem inscrição e sem indicação; nas categorias de música, todos os artistas e músicas tocados nas rádios monitoradas (item 4.7). A única inscrição é a do case da Campanha do Ano (item 2.3).' },
+        { text: '1.3. Participação: automática. Todos que anunciaram pela plataforma no ano-base concorrem, sem taxa, sem inscrição e sem indicação. A única inscrição é a do case da Campanha do Ano (item 2.3).' },
         { text: '1.4. Calendário:' },
         { table: { caption: 'Calendário do prêmio', headers: ['Etapa', 'Data'], rows: CALENDAR.steps.map(({ date, text }) => [text, `${date} de 2027`]) } },
         { text: 'A página do prêmio entra no ar em 1º de janeiro, já com a votação e as inscrições de case abertas; o lançamento oficial é em 4 de janeiro. A votação é feita na plataforma Ummix Ads. A Comissão Organizadora pode ajustar as datas, avisando os participantes pela página do prêmio.' },
@@ -221,7 +222,7 @@ export const REGULATION = {
       id: 'reg-2',
       title: '2. Quem participa',
       blocks: [
-        { text: 'Participam automaticamente todos os que compraram, planejaram ou veicularam mídia pela Ummix Ads no ano-base, os profissionais que estão nesses contratos e, nas categorias de música, os artistas e músicas tocados nas rádios monitoradas. Não há indicação.' },
+        { text: 'Participam automaticamente todos os que compraram, planejaram ou veicularam mídia pela Ummix Ads no ano-base e os profissionais que estão nesses contratos. Não há indicação.' },
         {
           table: {
             caption: 'Públicos do prêmio',
@@ -230,7 +231,6 @@ export const REGULATION = {
               ['Agência', 'Agência de publicidade que planejou ou comprou campanhas pela plataforma'],
               ['Anunciante', 'Empresa que teve campanha veiculada pela plataforma, direto ou por agência'],
               ['Instituição', 'Entidade de classe, associação ou Sistema S que veiculou campanha pela plataforma'],
-              ['Música', 'Artistas e músicas tocados nas rádios das praças da plataforma'],
               ['Partner', 'Parceiro que trouxe anunciantes para a Ummix Ads'],
               ['Profissionais', 'Quem está nos contratos de 2026: quem assinou pelo anunciante, quem planejou ou comprou a mídia e quem atendeu no veículo'],
               ['Ummix Ads', 'Executivos de contas e sócios licenciados que atenderam os contratos da plataforma'],
@@ -251,10 +251,10 @@ export const REGULATION = {
       id: 'reg-3',
       title: '3. Níveis de premiação',
       blocks: [
-        { text: 'A edição 2027 tem vencedores municipais e estaduais e, nas categorias de música, também nacionais.' },
-        { text: '3.1. Municipal: cada praça da Ummix Ads tem seus vencedores. As praças do ano-base são Anápolis, Aparecida de Goiânia, Goiânia, Jataí, Quirinópolis e Rio Verde. Nas categorias de música, entra também São Paulo capital.' },
-        { text: '3.2. Estadual: reúne todas as praças de cada estado e escolhe o destaque do estado em cada categoria. Nesta edição, o nível estadual é Goiás e, nas categorias de música, também São Paulo.' },
-        { text: '3.2.1. Nacional: reúne todas as praças e estados em que a Ummix Ads atua e escolhe o destaque nacional. Nesta edição, há troféu nacional só nas categorias de música, que juntam Goiás e São Paulo. Nas demais categorias, todas as praças da disputa são de Goiás, e o prêmio vai até o nível estadual; o nacional entra quando houver praças de mais de um estado, e cresce a cada ano, junto com a plataforma.' },
+        { text: 'A edição 2027 tem vencedores municipais e estaduais.' },
+        { text: '3.1. Municipal: cada praça da Ummix Ads tem seus vencedores. As praças do ano-base são Anápolis, Aparecida de Goiânia, Goiânia, Jataí, Quirinópolis e Rio Verde.' },
+        { text: '3.2. Estadual: reúne todas as praças de cada estado e escolhe o destaque do estado em cada categoria. Nesta edição, o nível estadual é Goiás.' },
+        { text: '3.2.1. Nacional: reúne todas as praças e estados em que a Ummix Ads atua. Nesta edição, todas as praças da disputa são de Goiás, e o prêmio vai até o nível estadual. O nacional entra quando houver praças de mais de um estado, e cresce a cada ano, junto com a plataforma.' },
         { text: '3.3. Sem mínimo de concorrentes: toda praça tem seus vencedores, mesmo com poucos concorrentes.' },
         { text: '3.4. Categorias por votação: também têm vencedor em cada cidade e no estado, inclusive a Campanha do Ano. A votação é separada por nível: há uma votação em cada cidade, uma no estado e, quando houver, uma nacional. Qualquer usuário pode votar em todas, mas o voto dado numa cidade vale só para aquela cidade, e o voto estadual vale só para o estado. Quem concorre em várias cidades precisa ser votado em cada uma. Assim, cada praça tem os seus campeões, decididos por quem votou naquela praça.' },
       ],
@@ -263,7 +263,7 @@ export const REGULATION = {
       id: 'reg-4',
       title: '4. Categorias e critérios',
       blocks: [
-        { text: 'São 26 categorias. Dezesseis são apuradas pelos dados da plataforma; oito são decididas pelo júri misto, formado pelos usuários da Ummix Ads e pelo júri convidado (item 5); e duas, Melhor Atendimento Ummix Ads e Partner com Melhor Estratégia de Mídia, somam dados da plataforma (50%) e a nota dos clientes que fizeram campanha pela plataforma em 2026 (50%).' },
+        { text: 'São 21 categorias. Onze são apuradas pelos dados da plataforma; oito são decididas pelo júri misto, formado pelos usuários da Ummix Ads e pelo júri convidado (item 5); e duas, Melhor Atendimento Ummix Ads e Partner com Melhor Estratégia de Mídia, somam dados da plataforma (50%) e a nota dos clientes que fizeram campanha pela plataforma em 2026 (50%).' },
         { text: '4.1. Índice de Estratégia de Mídia (IEM): nota de 0 a 100 que usa os indicadores do relatório de resultados da Ummix Ads. Todos são proporcionais ao tamanho da campanha: uma campanha pequena e bem planejada pode superar uma grande.' },
         {
           list: [
@@ -279,15 +279,15 @@ export const REGULATION = {
         { text: '4.3. Categorias:' },
         {
           table: {
-            caption: 'As 26 categorias',
+            caption: `As ${TOTAL} categorias`,
             headers: ['Público', 'Categoria', 'Critério', 'Decisão'],
-            rows: ALL_CATEGORIES.map(({ audience, name, criterion, decision }) => [audience, name, criterion, DECISIONS[decision].regulationLabel]),
+            rows: CATEGORIES.map(({ audience, name, criterion, decision }) => [audience, name, criterion, DECISIONS[decision].regulationLabel]),
           },
         },
         { text: '4.4. Volume mínimo: veículos concorrem a partir de 2 campanhas no ano-base. Nesta edição, agências e partners concorrem a partir de 1 campanha.' },
         { text: '4.5. Nota mínima: nesta edição, não há nota mínima: cada categoria por dados premia os três primeiros colocados de cada cidade e do estado, mesmo com poucos concorrentes.' },
-        { text: '4.6. Resultado das categorias por dados: o ranking pelas métricas é divulgado na página do prêmio em 1º de janeiro de 2027, com 1º, 2º e 3º lugar em cada cidade e no estado. Os números das campanhas não são divulgados, só as posições. O 1º lugar recebe o troféu (item 6). Cada anunciante concorre nas cidades da segmentação (geolocalização) definida no contrato, desde que a campanha tenha tido pelo menos uma rádio ou TV no ar que alcance aquela cidade. As emissoras de Goiânia alcançam também Aparecida de Goiânia.' },
-        { text: '4.7. Música: quatro das cinco categorias de música são apuradas pelo público único (a Música com Maior Público por Execução usa a média de pessoas alcançadas a cada execução), isto é, o número de pessoas diferentes que ouviram a música, medido pela plataforma a partir das execuções nas rádios monitoradas de cada praça em 2026. Concorrem automaticamente todos os artistas e músicas, sem inscrição e sem necessidade de ser cliente. Na Música Revelação, vale a data de lançamento da música nas plataformas digitais. No Artista Revelação, concorre quem não teve nenhuma música tocada nas rádios monitoradas antes de 2026 e lançou a primeira música a partir de 1º de janeiro de 2025, pela data de lançamento nas plataformas digitais. Os vencedores recebem troféu e selo digital.' },
+        { text: '4.6. Resultado das categorias por dados: o ranking pelas métricas fica disponível na página do prêmio desde que ela entra no ar, com 1º, 2º e 3º lugar em cada cidade e no estado. Os números das campanhas não são divulgados, só as posições. O 1º lugar recebe o troféu (item 6). Cada anunciante concorre nas cidades da segmentação (geolocalização) definida no contrato, desde que a campanha tenha tido pelo menos uma rádio ou TV no ar que alcance aquela cidade. As emissoras de Goiânia alcançam também Aparecida de Goiânia.' },
+        { text: '4.7. Novas categorias: a Comissão Organizadora pode incluir categorias apuradas por dados durante a edição, como as de música. Os critérios e a data do resultado são publicados na página do prêmio quando a categoria entrar.' },
         { text: '4.8. Empate: vence quem tiver mais campanhas no ano-base. Se ainda houver empate, a Comissão Organizadora decide.' },
       ],
     },

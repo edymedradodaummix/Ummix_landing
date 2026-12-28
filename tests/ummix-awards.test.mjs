@@ -259,12 +259,12 @@ describe('categories of the page', () => {
     assert.deepEqual(CATEGORIES.filter(({ submitsCase }) => submitsCase).map(({ slug }) => slug), ['campanha-do-ano'])
   })
 
-  it('keeps the 26 categories of the regulation', () => {
+  it('keeps the 5 music categories ready to come back', () => {
     assert.equal(new Set(ALL_CATEGORIES.map(({ slug }) => slug)).size, 26)
     assert.equal(ALL_CATEGORIES.filter(({ audience }) => audience === 'Música').length, 5)
   })
 
-  it('talks about 21 categories and never about music, except in the regulation', () => {
+  it('talks about 21 categories and never about music, except in item 4.7', () => {
     const texts = JSON.stringify({ ...content, REGULATION: null })
     assert.doesNotMatch(texts, /m[úu]sic|artista|São Paulo/i)
     assert.doesNotMatch(texts, /26 categorias|dezesseis/i)
@@ -273,7 +273,10 @@ describe('categories of the page', () => {
     assert.match(content.CATEGORY_LIST.text, /^Onze são apuradas/)
     assert.deepEqual(HOME.competitors.cards.map(({ count }) => count), ['11', '7', '2', '1'])
     assert.ok(content.FACTS.some(({ value, label }) => value === '21' && label.startsWith('categorias')))
-    assert.match(JSON.stringify(REGULATION), /São 26 categorias\. Dezesseis/)
+    const regulation = JSON.stringify(REGULATION)
+    assert.match(regulation, /São 21 categorias\. Onze são apuradas/)
+    assert.doesNotMatch(regulation, /26 categorias|dezesseis|artista|São Paulo/i)
+    assert.equal(regulation.match(/m[úu]sic/gi).length, 1)
   })
 
   it('uses the slugs of the platform in the vote categories (spec 035, section 6)', () => {
@@ -323,13 +326,22 @@ describe('regulation (spec 035, D-19, D-21, D-31)', () => {
     assert.ok(item('2.2').endsWith('O profissional que não quiser aparecer na página pode pedir a retirada do seu nome à Comissão Organizadora.'))
   })
 
-  it('promises the data results on January 1st (item 4.6)', () => {
-    assert.match(item('4.6'), /divulgado na página do prêmio em 1º de janeiro de 2027, com 1º, 2º e 3º lugar/)
+  it('has the data results on the page since it goes live (item 4.6)', () => {
+    assert.match(item('4.6'), /fica disponível na página do prêmio desde que ela entra no ar, com 1º, 2º e 3º lugar/)
   })
 
-  it('lists the 26 categories and the calendar in tables', () => {
+  it('lets the organization add categories by data, such as music (item 4.7)', () => {
+    assert.match(item('4.7'), /^4\.7\. Novas categorias: .*, como as de música\. Os critérios e a data do resultado são publicados na página do prêmio/)
+  })
+
+  it('has city and state winners only (item 3)', () => {
+    assert.ok(texts.includes('A edição 2027 tem vencedores municipais e estaduais.'))
+    assert.match(item('3.2.1'), /o prêmio vai até o nível estadual\. O nacional entra quando houver praças de mais de um estado/)
+  })
+
+  it('lists the 21 categories and the calendar in tables', () => {
     const tables = REGULATION.sections.flatMap(({ blocks }) => blocks).filter(({ table }) => table).map(({ table }) => table)
-    assert.ok(tables.some(({ rows }) => rows.length === 26))
+    assert.equal(tables.find(({ caption }) => caption === 'As 21 categorias').rows.length, 21)
     assert.ok(tables.some(({ rows }) => rows.length === CALENDAR.steps.length && rows.at(-1)[1] === '10 de março de 2027'))
   })
 

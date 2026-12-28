@@ -311,8 +311,9 @@ export const ALL_CATEGORIES = [
   },
 ]
 
-// The music categories are off the page until their data is ready (Edy, 23/12/2026). The regulation keeps the 26.
-// To bring them back: true here, and their results in the file read by results.js. Counts and texts follow.
+// The music categories are off the page until their data is ready (Edy, 23/12/2026).
+// The regulation has the other 21, and its item 4.7 lets the organization add music later.
+// To bring them back: true here, and their results in the file read by results.js. Counts and page texts follow; review the regulation texts.
 export const SHOW_MUSIC = false
 
 export const CATEGORIES = ALL_CATEGORIES.filter(({ national }) => SHOW_MUSIC || !national)

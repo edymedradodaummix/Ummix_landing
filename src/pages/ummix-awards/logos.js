@@ -1,4 +1,4 @@
-// Company logos of the award file sent by Edy (23/12/2026). The file name is the slug of the company name.
+// Company logos of the award file sent by Edy (23/12/2026), plus three sent on 24/12. The file name is the slug of the company name.
 const FILES = import.meta.glob('./logos/*', { eager: true, import: 'default', query: '?url&no-inline' })
 
 export const LOGOS = Object.fromEntries(

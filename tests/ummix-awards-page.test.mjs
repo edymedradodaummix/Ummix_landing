@@ -140,9 +140,9 @@ describe('ContestantCards', () => {
     const ContestantCards = await load('ContestantCards.jsx')
     const card = (props) => render(ContestantCards, { status: 'ready', apiUrl: API_URL, categoryName: 'Melhor Spot de Rádio', contestants: [{ ...contestant, ...props }] })
     assert.match(card({ displayName: 'Leinertex', companyName: 'Leinertex' }), /<img[^>]*src="[^"]*logos\/leinertex\.png/)
-    const without = card({ displayName: 'Barbosa Automóveis', companyName: 'Barbosa Automóveis' })
+    const without = card({ displayName: 'RF Comunicação', companyName: 'RF Comunicação' })
     assert.doesNotMatch(without, /<img/)
-    assert.match(without, />BA</)
+    assert.match(without, />RC</)
   })
 
   it('keeps the photo or the initials of a professional, with the logo of the company', async () => {
@@ -154,19 +154,22 @@ describe('ContestantCards', () => {
     const two = card({ companyName: '89 Rock 102,9 FM e Alpha 102,1 FM' })
     assert.match(two, />AL</)
     assert.match(two, /logos\/89-rock-102-9-fm\.png[\s\S]*logos\/alpha-102-1-fm\.png/)
-    assert.doesNotMatch(card({ companyName: 'Cia da Criação' }), /<img/)
+    assert.doesNotMatch(card({ companyName: 'RF Comunicação' }), /<img/)
   })
 })
 
 describe('companyLogos', () => {
   const files = async (name) => (await vite.ssrLoadModule('/src/pages/ummix-awards/logos.js')).companyLogos(name).map(({ url }) => url.match(/logos\/([^?]+)/)[1])
 
-  it('finds the 58 logos of the award file by the name of the company', async () => {
+  it('finds the 61 logos sent by Edy by the name of the company', async () => {
     const all = Object.keys((await vite.ssrLoadModule('/src/pages/ummix-awards/logos.js')).LOGOS)
-    assert.equal(all.length, 58)
+    assert.equal(all.length, 61)
     assert.deepEqual(await files('Fecomércio GO'), ['fecomercio-go.png'])
     assert.deepEqual(await files('Pignatti e Lobo'), ['pignatti-e-lobo.png'])
     assert.deepEqual(await files('OP!S Publicidade'), ['op-s-publicidade.svg'])
+    assert.deepEqual(await files('Barbosa Automóveis'), ['barbosa-automoveis.png'])
+    assert.deepEqual(await files('BINC Inteligência Construtiva'), ['binc-inteligencia-construtiva.png'])
+    assert.deepEqual(await files('Cia da Criação'), ['cia-da-criacao.png'])
   })
 
   it('does not mix stations with similar names', async () => {
@@ -196,16 +199,16 @@ describe('CategoryView', () => {
   const ready = (categories) => ({ status: 'ready', categories })
   const radio = { levels: { goias: [{ name: 'Rádio A' }, { name: 'Rádio B' }, { name: 'Rádio C' }], jatai: [{ name: 'Rádio D' }] }, note: 'Nota de teste' }
 
-  it('promises the result on January 1st while the file is missing', async () => {
+  it('promises the result soon while the file is missing', async () => {
     const html = await show('radio-do-ano')
-    assert.match(html, /Resultado em 1º de janeiro/)
+    assert.match(html, /Resultado em breve/)
     assert.deepEqual(names(html), [])
   })
 
   it('says it could not load the result when the server fails', async () => {
     const html = await show('radio-do-ano', { results: { status: 'error', categories: {} } })
     assert.match(html, /Não foi possível carregar o resultado/)
-    assert.doesNotMatch(html, /Resultado em 1º de janeiro/)
+    assert.doesNotMatch(html, /Resultado em breve/)
   })
 
   it('shows the podium of the state and of a city, read in order', async () => {
@@ -221,9 +224,9 @@ describe('CategoryView', () => {
   })
 
   it('shows the logos in the podium, or the initials without a logo', async () => {
-    const levels = { goias: [{ name: 'BINC Inteligência Construtiva', agency: 'DPA Comunica' }, { name: 'GWM Navesa', agency: 'Agência sem logo' }] }
+    const levels = { goias: [{ name: 'RF Comunicação', agency: 'DPA Comunica' }, { name: 'GWM Navesa', agency: 'Agência sem logo' }] }
     const html = await show('anunciante-presenca', { results: ready({ 'anunciante-presenca': { levels } }) })
-    assert.match(html, />BC</)
+    assert.match(html, />RC</)
     assert.match(html, /logos\/dpa-comunica\.png[^>]*alt="DPA Comunica"/)
     assert.match(html, /logos\/gwm-navesa\.png/)
     assert.match(html, /Agência sem logo/)
